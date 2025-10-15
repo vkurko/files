@@ -6,17 +6,10 @@ export default {
         cache: '/path/to/photos-cache'
     },
     convert: {
-        thumb_h: {
+        thumb: {
             all: {
                 to: 'webp',
-                size: 'x224',
-                cache: true
-            }
-        },
-        thumb_v: {
-            all: {
-                to: 'webp',
-                size: '224x',
+                size: '224',
                 cache: true
             }
         },
@@ -41,17 +34,16 @@ type Path = {
 };
 
 export type ConvertTypes = {
-    thumb_h: ConvertType,
-    thumb_v: ConvertType,
+    thumb: ConvertType,
     view: ConvertType
 };
 
-export type ImageType = 'gif'|'heic'|'jpg'|'png'|'webp';
+export type MediaExt = 'gif'|'heic'|'jpg'|'png'|'webp';
 
-export type ConvertType = Partial<Record<ImageType|'all', Convert>>;
+export type ConvertType = Partial<Record<MediaExt|'all', Convert>>;
 
 export type Convert = {
-    to: ImageType,
+    to: MediaExt,
     size?: string,
     cache?: boolean
 };
