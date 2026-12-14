@@ -1,0 +1,44 @@
+---
+title: How this is made
+description: Who makes the app, the role of AI, and what has been tested.
+---
+
+import Support from '../../components/Support.astro';
+import ProductName from '../../components/ProductName.astro';
+import { REPO } from '../../../site.config.mjs';
+
+<ProductName /> is a personal project by [vkurko](https://github.com/vkurko), built primarily for a family photo
+library on a home server.
+
+## Written with an AI assistant
+
+The author wrote the first version in 2023, and it covered the basics. In 2026 the project was
+rewritten with an AI coding assistant and gained some new features.
+
+That assistant, [Claude Code](https://claude.com/claude-code), writes the code and this documentation.
+The author decides what the app should do, reviews the changes, and tests them on a real server.
+
+The project is open source under the <a href={`${REPO}/blob/master/LICENSE`}>AGPL-3.0</a> license, so anyone can read the <a href={REPO}>code</a> and its tests.
+
+## What has been tested
+
+The app runs every day on the author's server: Proxmox VE 9, Docker 29 in a Debian 13 container, a
+low-power Intel CPU, with a library of family photos and videos taken with phones and cameras. It's
+used in desktop browsers and on phones.
+
+The [install guides](/files/install/) for other systems are based on the vendors' documentation and
+community guides. Each guide says at the top whether it has been tested on real hardware. If you
+install the app on one of the untested systems, please <a href={`${REPO}/issues`}>tell us</a> what worked and what
+didn't. That's the most useful contribution right now.
+
+## Why it exists
+
+The family's photos and videos live on a home server, sorted into folders. The goal was simple: browse
+them comfortably on a phone or laptop, without setting up a heavy photo app and importing everything into
+it. This app does exactly that, and nothing more.
+
+## Support the project
+
+<Support>
+	If the app is useful to you, here is how you can say thanks.
+</Support>

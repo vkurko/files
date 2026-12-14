@@ -1,0 +1,117 @@
+---
+title: A file browser that's great at photos
+description: A self-hosted file browser that's great at photos. Browse the photo and video folders on your NAS or home server on any device; nothing is imported, reorganized or renamed.
+template: splash
+hero:
+  tagline: Point it at the photo and video folders you already have on your NAS or home server, and browse them on any device. Nothing is imported, and the structure stays exactly as it is.
+  actions:
+    - text: Install
+      link: /files/install/
+      icon: right-arrow
+    - text: See what it does
+      link: /files/features/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Support from '../../components/Support.astro';
+import HeroShot from '../../components/HeroShot.astro';
+import Shot from '../../components/Shot.astro';
+import viewer from '../../assets/screenshots/desktop-viewer.jpg';
+import list from '../../assets/screenshots/desktop-list.jpg';
+import move from '../../assets/screenshots/desktop-move.jpg';
+import doc from '../../assets/screenshots/desktop-document.jpg';
+import phoneLight from '../../assets/screenshots/phone-grid-light.jpg';
+import phoneVideo from '../../assets/screenshots/phone-video.jpg';
+import phoneDark from '../../assets/screenshots/phone-grid-dark.jpg';
+import { Image } from 'astro:assets';
+
+<HeroShot />
+
+## Your folders stay yours
+
+<CardGrid>
+	<Card title="Nothing to import" icon="open-book">
+		Point it at a folder and browse. Folders are albums, exactly as you arranged them. There is no
+		library to build and no index of your photos to keep in sync.
+	</Card>
+	<Card title="Changes only when you make them" icon="approve-check">
+		The app never renames, moves or tags anything by itself, and it writes no sidecar files. Thumbnails go
+		into a separate cache folder you can delete at any time. Or run it read-only.
+	</Card>
+	<Card title="Fast on a small NAS" icon="rocket">
+		Thumbnails are generated on demand, newest request first, so the folder you are looking at fills in first,
+		even on a low-power CPU. Folders open instantly once their thumbnails exist.
+	</Card>
+	<Card title="One small container" icon="seti:docker">
+		One Docker image with everything inside. Three folders to mount, no database server, no
+		machine-learning models, no setup wizard beyond creating the first account.
+	</Card>
+</CardGrid>
+
+## A viewer made for photos and videos
+
+<div class="shots">
+<Shot src={viewer} alt="A beach photo open full screen in the viewer">
+	<strong>Full-screen viewer.</strong> Swipe or use the arrow keys; pinch or double-tap to zoom. Large
+	photos open as a quick preview first, and iPhone HEIC photos and TIFF scans are converted on the fly.
+</Shot>
+</div>
+
+<div class="shots two">
+<Shot src={list} alt="A folder shown as a list with dates, types and sizes">
+	<strong>Tiles or a list.</strong> Sort by name (with <code>IMG_2</code> before <code>IMG_10</code>),
+	date or size.
+</Shot>
+<Shot src={move} alt="Three selected photos and the Move dialog">
+	<strong>Tidy up as you browse.</strong> Select, then move, copy, rename or delete. Or drag files onto a
+	folder. Deleted files go to the trash.
+</Shot>
+</div>
+
+<div class="shots two">
+<Shot src={doc} alt="A Markdown note open in the viewer">
+	<strong>Not just photos.</strong> PDFs, text, Markdown and CSV tables open in the same viewer. Anything
+	else can be downloaded.
+</Shot>
+<div class="shot">
+	<div class="phones">
+		<Image src={phoneLight} alt="A folder on a phone" widths={[300, 600, 900]} sizes="(min-width: 50rem) 10rem, 33vw" />
+		<Image src={phoneVideo} alt="A video playing on a phone" widths={[300, 600, 900]} sizes="(min-width: 50rem) 10rem, 33vw" />
+		<Image src={phoneDark} alt="The same folder in the dark theme" widths={[300, 600, 900]} sizes="(min-width: 50rem) 10rem, 33vw" />
+	</div>
+	<p class="shot-caption"><strong>At home on a phone.</strong> Swipe through photos and videos, long-press
+	to select. Add it to your home screen and it opens like an app. Light and dark themes follow your
+	device.</p>
+</div>
+</div>
+
+## Ready in a few minutes
+
+If your NAS or server runs Docker, it runs this. There are step-by-step guides for
+[Synology](/files/install/synology/), [QNAP](/files/install/qnap/), [Unraid](/files/install/unraid/),
+[TrueNAS](/files/install/truenas/), [OpenMediaVault](/files/install/openmediavault/),
+[UGREEN](/files/install/ugreen/), [Asustor](/files/install/asustor/),
+[ZimaOS and CasaOS](/files/install/zimaos-casaos/), [Proxmox](/files/install/proxmox/) and
+[plain Linux or a Raspberry Pi](/files/install/linux/). Or let an
+[AI agent](/files/install/ai-agent/) install it for you.
+
+```yaml title="docker-compose.yml"
+services:
+  files:
+    image: {{IMAGE}}:latest
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    user: "1000:1000"
+    volumes:
+      - /volume1/photo:/files
+      - ./cache:/cache
+      - ./data:/data
+```
+
+Then open `http://your-server:3000` and create the first account. [The full guide →](/files/install/)
+
+## Support the project
+
+<Support />

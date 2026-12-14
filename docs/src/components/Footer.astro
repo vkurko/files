@@ -1,0 +1,25 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { REPO, SPONSOR } from '../../site.config.mjs';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Default />
+<p class="ai-note">
+    Like it? <a href={REPO}>Star it on GitHub</a> or <a href={SPONSOR}>become a sponsor</a>.
+</p>
+<p class="ai-note">
+    The app and this documentation are written with an AI coding assistant, under the author's direction
+    and review. <a href={`${base}/about/`}>How this is made</a>
+</p>
+
+<style>
+    .ai-note {
+        margin-top: 0.75rem;
+        color: var(--sl-color-gray-3);
+        font-size: var(--sl-text-xs);
+    }
+    .ai-note a {
+        color: inherit;
+    }
+</style>

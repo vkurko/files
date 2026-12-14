@@ -1,0 +1,31 @@
+---
+title: Credits
+description: Photos used in the screenshots, and the open-source projects the app is built on.
+---
+
+import credits from '../../data/photo-credits.json';
+
+export const byAuthor = Object.entries(Object.groupBy(credits, c => c.author)).sort(([a], [b]) => a.localeCompare(b));
+
+## Photos in the screenshots
+
+The screenshots show a demo library of photos from [Unsplash](https://unsplash.com), used under the
+[Unsplash License](https://unsplash.com/license) and fetched through [Lorem Picsum](https://picsum.photos).
+The videos in the demo are slow pans over some of these photos. Thank you to the photographers:
+
+<ul class="credits">
+	{byAuthor.map(([author, photos]) => (
+		<li>
+			{author}: {photos.map((p, i) => <>{i > 0 && ', '}<a href={p.url}>photo{photos.length > 1 ? ` ${i + 1}` : ''}</a></>)}
+		</li>
+	))}
+</ul>
+
+## Built with
+
+[libvips](https://www.libvips.org/), [FFmpeg](https://ffmpeg.org/), [Node.js](https://nodejs.org/),
+[Hono](https://hono.dev/), [React](https://react.dev/), [PhotoSwipe](https://photoswipe.com/) with
+[photoswipe-video-plugin](https://github.com/dimsemenov/photoswipe-video-plugin),
+[PDF.js](https://mozilla.github.io/pdf.js/), [markdown-it](https://github.com/markdown-it/markdown-it),
+[Tailwind CSS](https://tailwindcss.com/) and [Lucide](https://lucide.dev/) icons.
+This site is built with [Astro Starlight](https://starlight.astro.build/).

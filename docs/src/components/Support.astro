@@ -1,0 +1,76 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { REPO, SPONSOR } from '../../site.config.mjs';
+
+interface Props {
+    /** Short: one line with the two buttons (end of a guide). Full: with the explanation (home, about). */
+    short?: boolean;
+}
+const { short = false } = Astro.props;
+---
+
+<div class:list={['support', 'not-content', { short }]}>
+    {short ? (
+        <p>Did it work? A star on GitHub helps others find the project. If it's useful to you, you can also support it.</p>
+    ) : (
+        <>
+            <p>
+                {Astro.slots.has('default') ? <slot /> : 'The app is free and open source, made in spare time.'}
+            </p>
+            <p>
+                <strong>Star the repository</strong> on GitHub: it costs nothing and helps others find the app.{' '}
+                <strong>Become a sponsor</strong> through GitHub Sponsors, with a one-time payment as a thank-you
+                or a small monthly amount, to help keep the project going.
+            </p>
+        </>
+    )}
+    <div class="support-actions">
+        <a class="support-button" href={REPO}><Icon name="star" size="1.1em" /> Star on GitHub</a>
+        <a class="support-button primary" href={SPONSOR}><Icon name="heart" size="1.1em" /> Sponsor</a>
+    </div>
+</div>
+
+<style>
+    .support {
+        margin-block: 2rem;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--sl-color-gray-5);
+        border-radius: 0.75rem;
+        background: var(--sl-color-gray-7, var(--sl-color-gray-6));
+    }
+    .support p {
+        margin: 0 0 0.75rem;
+        color: var(--sl-color-gray-2);
+    }
+    .support strong {
+        color: var(--sl-color-white);
+    }
+    .support-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+    .support-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--sl-color-gray-4);
+        border-radius: 999px;
+        color: var(--sl-color-white);
+        font-weight: 600;
+        text-decoration: none;
+    }
+    .support-button:hover {
+        border-color: var(--sl-color-gray-2);
+    }
+    .support-button.primary {
+        border-color: transparent;
+        background: #db2777;
+        color: white;
+    }
+    .support-button.primary:hover {
+        background: #be185d;
+    }
+</style>

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import desktopLight from '../assets/screenshots/desktop-grid-light.jpg';
+import desktopDark from '../assets/screenshots/desktop-grid-dark.jpg';
+import phoneLight from '../assets/screenshots/phone-grid-light.jpg';
+import phoneDark from '../assets/screenshots/phone-grid-dark.jpg';
+const alt = 'A folder of holiday photos in the web app, on a computer and on a phone';
+---
+
+<div class="hero-shot not-content">
+    <div class="desktop">
+        <Image src={desktopLight} alt={alt} widths={[720, 1440, 2160]} sizes="(min-width: 72rem) 60rem, 100vw" loading="eager" class="only-light" />
+        <Image src={desktopDark} alt={alt} widths={[720, 1440, 2160]} sizes="(min-width: 72rem) 60rem, 100vw" loading="eager" class="only-dark" />
+    </div>
+    <div class="phone">
+        <Image src={phoneLight} alt="" widths={[300, 600]} sizes="14rem" loading="eager" class="only-light" />
+        <Image src={phoneDark} alt="" widths={[300, 600]} sizes="14rem" loading="eager" class="only-dark" />
+    </div>
+</div>

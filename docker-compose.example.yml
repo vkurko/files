@@ -1,0 +1,18 @@
+services:
+  files:
+    image: files:latest
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    # Must be able to read and write the photos (for move/copy/rename), the cache and the data folder.
+    user: "1000:1000"
+    environment:
+      # Code for creating the first administrator: auto (in the log and data/setup-code.txt), off, or your own.
+      SETUP_CODE: auto
+      CONVERT_CONCURRENCY: 2
+      # READ_ONLY: "true"            # browsing only; then also mount the photos with :ro
+    volumes:
+      - /volume1/photos:/files
+      - ./cache:/cache               # thumbnails: safe to delete
+      - ./data:/data                 # accounts, trash index, settings: back this up

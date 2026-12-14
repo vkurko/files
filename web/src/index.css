@@ -1,0 +1,442 @@
+@import "tailwindcss";
+
+/* PhotoSwipe: file name in the top bar */
+.pswp__filename {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    padding: 0 12px;
+    color: var(--pswp-icon-color);
+    font-size: 14px;
+    line-height: 1.3;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.pswp__filename > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pswp__counter {
+    flex-shrink: 0;
+}
+
+.pswp__caption-text {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* PhotoSwipe: a soft dark fade behind the top bar keeps its text and buttons readable on any photo */
+.pswp__top-bar {
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.25) 60%, transparent);
+}
+
+/* Buttons keep their size; on a narrow screen the file name gives way (ellipsis) */
+.pswp__top-bar .pswp__button {
+    flex-shrink: 0;
+}
+
+/* The spinner takes room only while it spins, and like the buttons never shrinks */
+.pswp__preloader {
+    flex-shrink: 0;
+}
+.pswp__preloader:not(.pswp__preloader--active) {
+    width: 0;
+}
+
+/* Touch screens zoom with two fingers or a double tap: no zoom button there */
+@media (hover: none) and (pointer: coarse) {
+    .pswp__button--zoom {
+        display: none !important;
+    }
+}
+
+/* Phones: slightly narrower buttons, still a comfortable 44 px target */
+@media (max-width: 40rem) {
+    .pswp__top-bar .pswp__button,
+    .pswp__preloader.pswp__preloader--active {
+        width: 44px;
+    }
+    .pswp__filename {
+        padding: 0 8px;
+    }
+}
+
+/* A video the browser can't play: its poster, a message and a download link */
+.pswp__video-unsupported {
+    display: grid;
+    place-items: center;
+    background-color: #0f172a;
+    background-position: center;
+    background-size: cover;
+}
+.pswp__video-unsupported-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 90%;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: rgb(0 0 0 / 0.7);
+    color: #fff;
+    font-size: 15px;
+    text-align: center;
+}
+.pswp__video-unsupported-panel p {
+    margin: 0;
+}
+.pswp__video-unsupported-panel a {
+    padding: 8px 16px;
+    border-radius: 10px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+}
+.pswp__video-unsupported-panel a:hover {
+    background: #1d4ed8;
+}
+
+/* Viewer slide for a file that can't be shown */
+.pswp-file {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 72px 16px;
+    box-sizing: border-box;
+}
+.pswp-file__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: min(420px, 100%);
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: rgb(30 41 59 / 0.9);
+    color: #cbd5e1;
+    text-align: center;
+}
+.pswp-file__card h2 {
+    margin: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+.pswp-file__card p {
+    margin: 0;
+    font-size: 14px;
+}
+.pswp-file__card dl {
+    width: 100%;
+    margin: 4px 0 0;
+    font-size: 14px;
+    text-align: left;
+}
+.pswp-file__card dl > div {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+.pswp-file__card dt {
+    width: 40%;
+    flex-shrink: 0;
+    color: #94a3b8;
+}
+.pswp-file__card dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #e2e8f0;
+}
+.pswp-file__download {
+    margin-top: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+}
+.pswp-file__download:hover {
+    background: #1d4ed8;
+}
+/* Narrow window with a mouse: keep the card clear of the arrows (phones swipe and have no arrows) */
+@media (max-width: 40rem) {
+    .pswp--has_mouse .pswp-file {
+        padding-inline: 64px;
+    }
+}
+
+/* Documents in the viewer: a scrolling page under the top bar */
+.pswp-doc {
+    position: absolute;
+    inset: 60px 0 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: 0 8px 24px;
+    box-sizing: border-box;
+    cursor: auto;
+    user-select: text;
+    -webkit-user-select: text;
+}
+.pswp-doc__loading {
+    width: 32px;
+    height: 32px;
+    margin: 30vh auto 0;
+    border: 3px solid rgb(255 255 255 / 0.25);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: pswp-doc-spin 0.8s linear infinite;
+}
+@keyframes pswp-doc-spin {
+    to { transform: rotate(360deg); }
+}
+.pswp-doc__page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 15px;
+    line-height: 1.6;
+    box-sizing: border-box;
+}
+@media (max-width: 40rem) {
+    .pswp-doc__page { padding: 16px; }
+}
+.pswp-doc__page--text pre {
+    margin: 0;
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.pswp-doc__page--md { overflow-wrap: anywhere; }
+.pswp-doc__page--md > :first-child { margin-top: 0; }
+.pswp-doc__page--md h1, .pswp-doc__page--md h2 { padding-bottom: 0.3em; border-bottom: 1px solid #e2e8f0; }
+.pswp-doc__page--md h1 { font-size: 1.8em; margin: 1em 0 0.5em; }
+.pswp-doc__page--md h2 { font-size: 1.4em; margin: 1em 0 0.5em; }
+.pswp-doc__page--md h3 { font-size: 1.15em; margin: 1em 0 0.4em; }
+.pswp-doc__page--md p, .pswp-doc__page--md ul, .pswp-doc__page--md ol, .pswp-doc__page--md pre,
+.pswp-doc__page--md blockquote, .pswp-doc__page--md table { margin: 0 0 1em; }
+.pswp-doc__page--md ul { list-style: disc; padding-left: 1.5em; }
+.pswp-doc__page--md ol { list-style: decimal; padding-left: 1.5em; }
+.pswp-doc__page--md a { color: #2563eb; text-decoration: underline; }
+.pswp-doc__page--md code { padding: 0.1em 0.35em; border-radius: 4px; background: #f1f5f9; font: 0.88em ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pswp-doc__page--md pre { padding: 12px 14px; border-radius: 8px; background: #f1f5f9; overflow-x: auto; }
+.pswp-doc__page--md pre code { padding: 0; background: none; }
+.pswp-doc__page--md blockquote { padding-left: 1em; border-left: 3px solid #cbd5e1; color: #475569; }
+.pswp-doc__page--md hr { margin: 1.5em 0; border: 0; border-top: 1px solid #e2e8f0; }
+.pswp-doc__page--md table, .pswp-doc__page--csv table { border-collapse: collapse; font-size: 14px; }
+.pswp-doc__page--md th, .pswp-doc__page--md td,
+.pswp-doc__page--csv th, .pswp-doc__page--csv td { padding: 6px 10px; border: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
+.pswp-doc__page--md th, .pswp-doc__page--csv th { background: #f8fafc; font-weight: 600; }
+.pswp-doc__page--csv { max-width: 100%; width: fit-content; overflow-x: auto; padding: 0; }
+.pswp-doc__page--csv td, .pswp-doc__page--csv th { white-space: nowrap; }
+.pswp-doc__img { color: #64748b; }
+.pswp-doc__note { max-width: 960px; margin: 12px auto 0; color: #94a3b8; font-size: 13px; text-align: center; }
+.pswp-doc__pdf { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.pswp-doc__pdf-page { max-width: 100%; background: #fff; box-shadow: 0 1px 4px rgb(0 0 0 / 0.4); }
+.pswp-doc__pdf-page canvas { display: block; width: 100%; height: 100%; }
+
+/* ---- Viewer: bottom bar (file name on phones, video player) ---- */
+.pswp__bottom {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 10;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 28px 12px max(10px, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 60%, transparent);
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+.pswp--ui-visible .pswp__bottom {
+    opacity: 1;
+    pointer-events: auto;
+}
+/* Wider screens: only videos need the bottom bar (the name is in the top bar) */
+.pswp__bottom.pswp__bottom--video {
+    display: flex;
+}
+.pswp__bottom-name {
+    display: none;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0 4px;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.pswp__bottom-title {
+    font-size: 15px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.pswp__bottom-caption {
+    font-size: 12px;
+    opacity: 0.85;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+@media (max-width: 40rem) {
+    /* Phones: the name moves to the bottom; the top bar keeps the counter and the buttons */
+    .pswp__bottom {
+        display: flex;
+    }
+    .pswp__bottom-name {
+        display: flex;
+    }
+    .pswp__top-bar .pswp__filename > * {
+        display: none;
+    }
+    /* Documents scroll clear of the bottom bar */
+    .pswp-doc {
+        padding-bottom: 96px;
+    }
+}
+
+.pswp-player {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.pswp-player[hidden] {
+    display: none;
+}
+.pswp-player__button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+}
+.pswp-player__button:hover {
+    background: rgb(255 255 255 / 0.12);
+}
+.pswp-player__icon {
+    /* Taps land on the button itself, never on the icon inside it */
+    pointer-events: none;
+    width: 24px;
+    height: 24px;
+    filter: drop-shadow(0 0 1.5px rgb(0 0 0 / 0.7));
+}
+.pswp-player__time {
+    flex-shrink: 0;
+    min-width: 36px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.6);
+}
+.pswp-player__seek {
+    --progress: 0%;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    touch-action: none;
+}
+.pswp-player__seek::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #fff var(--progress), rgb(255 255 255 / 0.35) var(--progress));
+}
+.pswp-player__seek::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right, #fff var(--progress), rgb(255 255 255 / 0.35) var(--progress));
+}
+.pswp-player__seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgb(0 0 0 / 0.6);
+}
+.pswp-player__seek::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 2px rgb(0 0 0 / 0.6);
+}
+/* Paused: a big play button in the middle, as in phone galleries */
+.pswp-player__big {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    padding: 0 0 0 4px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(0 0 0 / 0.45);
+    color: #fff;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+.pswp-player__big[hidden] {
+    display: none;
+}
+/* It shows and hides with the bars */
+.pswp:not(.pswp--ui-visible) .pswp-player__big {
+    opacity: 0;
+    pointer-events: none;
+}
+.pswp-player__big {
+    transition: opacity 0.25s;
+}
+/* Mouse screens: a click anywhere pauses, so no button over a playing video */
+@media (hover: hover) {
+    .pswp-player__big--playing {
+        display: none;
+    }
+}
+.pswp-player__big--playing {
+    padding-left: 0;
+}
+.pswp-player__big .pswp-player__icon {
+    width: 34px;
+    height: 34px;
+}
+
+/* A click on a video plays or pauses it; zoomed in, it is dragged */
+.pswp--click-to-zoom.pswp--zoom-allowed .pswp__video {
+    cursor: pointer;
+}
+.pswp--click-to-zoom.pswp--zoomed-in .pswp__video {
+    cursor: grab;
+}
