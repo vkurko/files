@@ -104,13 +104,16 @@ services:
     ports:
       - "3000:3000"
     user: "1000:1000"
+    environment:
+      SETUP_CODE: auto
     volumes:
       - /volume1/photo:/files
       - ./cache:/cache
       - ./data:/data
 ```
 
-Then open `http://your-server:3000` and create the first account. [The full guide →](/files/install/)
+Then open `http://your-server:3000` and create the administrator with the setup code from the container log
+or `data/setup-code.txt`. [The full guide →](/files/install/)
 
 ## Support the project
 

@@ -45,6 +45,8 @@ services:
     image: {{IMAGE}}:latest
     restart: unless-stopped
     user: "1000:1000"
+    environment:
+      SETUP_CODE: auto
     volumes:
       - /volume1/photo:/files
       - ./cache:/cache
