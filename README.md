@@ -40,7 +40,7 @@ trash index live in a small SQLite file in the data folder.
 # docker-compose.yml
 services:
   files:
-    build: .
+    image: vkurko/files:latest   # or build: . to build from this repository
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -54,7 +54,7 @@ services:
 ```
 
 ```sh
-docker compose up -d --build
+docker compose up -d
 ```
 
 Open http://your-server:3000.

@@ -20,7 +20,7 @@ The app can then do exactly what that user can do on your server:
 Pick the account that already owns your photos, usually your own NAS account, and run:
 
 ```sh
-id alice
+id <username>
 ```
 
 ```

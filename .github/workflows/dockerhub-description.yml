@@ -1,0 +1,26 @@
+name: Docker Hub description
+
+# Copies .github/dockerhub.md to the Docker Hub page of vkurko/files whenever it changes on master.
+# Needs DOCKERHUB_TOKEN with Read, Write, Delete access (the description needs Delete too).
+
+on:
+  push:
+    branches: [master]
+    paths: ['.github/dockerhub.md', '.github/workflows/dockerhub-description.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  description:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: peter-evans/dockerhub-description@v5
+        with:
+          username: vkurko
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          repository: vkurko/files
+          short-description: Fast web file browser for the photo and video folders on your NAS or home server
+          readme-filepath: .github/dockerhub.md

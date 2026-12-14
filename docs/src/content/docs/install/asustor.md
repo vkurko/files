@@ -31,7 +31,7 @@ To find your user's UID and GID, enable SSH in **Services → Terminal**, connec
 `id` with your username:
 
 ```sh
-id alice
+id <username>
 ```
 
 Give that user access to the photo folder in **Access Control → Shared Folders**: read/write if

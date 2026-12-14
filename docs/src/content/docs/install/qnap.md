@@ -31,7 +31,7 @@ Enable SSH in **Control Panel → Network & File Services → Telnet / SSH**, co
 your username:
 
 ```sh
-id alice
+id <username>
 # uid=1000(alice) gid=100(everyone) groups=100(everyone)
 ```
 

@@ -35,7 +35,7 @@ and to write to them if you want to move, rename or delete files. It also needs 
 On the server, run `id` with the name of the account that owns your photos:
 
 ```sh
-id alice
+id <username>
 # uid=1026(alice) gid=100(users) groups=100(users),101(administrators)
 ```
 

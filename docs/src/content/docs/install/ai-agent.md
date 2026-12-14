@@ -11,8 +11,9 @@ system and adapts the steps to it. That helps most on systems our guides haven't
 
 ## What the agent needs
 
-- **Access to the server**, usually over SSH from the computer where the agent runs. Check that
-  `ssh you@your-nas` works first.
+- **Access to the server**, usually over SSH from the computer where the agent runs. Before you start,
+  check that you can connect yourself, with your own username and your server's address:
+  `ssh <username>@<server-address>`.
 - **Answers from you:** which folder holds your photos, and whether the app may change files or should
   only show them.
 
@@ -21,12 +22,15 @@ walk you through the steps one at a time.
 
 ## What to tell it
 
-Paste this into the agent and edit the first line:
+Copy this text, put in the same username and address that worked with `ssh`, and paste it into the
+agent:
 
 ```text
-Install {{NAME}} on my server (ssh alice@192.168.1.10).
+Install {{NAME}} on my server: ssh <username>@<server-address>
 Follow https://vkurko.github.io/files/agents/ and ask me before changing anything.
 ```
+
+For example, the first line could read `ssh admin@192.168.1.20` or `ssh admin@nas.local`.
 
 The instructions tell the agent to:
 
