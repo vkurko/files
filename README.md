@@ -9,6 +9,13 @@ A fast web file browser that's great at photos, for the photo and video folders 
 server.
 Website and install guides: **https://vkurko.github.io/files/**
 
+<a href="https://vkurko.github.io/files/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/src/assets/screenshots/desktop-grid-dark.jpg">
+    <img alt="Folder with photos" src="docs/src/assets/screenshots/desktop-grid-light.jpg" width="100%">
+  </picture>
+</a>
+
 **Your folder structure is yours.** No import, no catalog of your library, no reorganizing, no sidecar
 files: the app never changes anything on its own. Files change only when you move, copy, rename, delete
 or create something yourself (or not at all with `READ_ONLY=true`). Thumbnails and previews go into a

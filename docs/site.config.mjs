@@ -2,7 +2,7 @@
 export const NAME = 'vkurko/files';
 export const IMAGE = 'vkurko/files';
 export const REPO = 'https://github.com/vkurko/files';
-export const SPONSOR = 'https://github.com/sponsors/vkurko';
+export const SPONSOR = 'https://github.com/sponsors/vkurko?metadata_project=files';
 
 /**
  * Replaces {{NAME}}, {{IMAGE}}, {{REPO}} and {{SPONSOR}} in Markdown text and code blocks. In running
